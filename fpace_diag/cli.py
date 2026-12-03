@@ -186,8 +186,10 @@ def cmd_fix(t: Transport, args) -> int:
         if screen_ok:
             print("Good. If it goes black again, run `diagnose` straight away while the fault is present and keep the report.")
         else:
-            print("Then the controller is running but the picture is not reaching the screen, or the display software is stuck.\n"
-                  "Try the button reboot and the lock-and-wait-5-minutes sleep, then take the report to a Jaguar dealer.")
+            print("Then the controller is running but its menu software is still stuck, or the picture is not reaching the screen.\n"
+                  "Quick test: select reverse (engine off is fine). If the camera picture appears, the screen works and this is\n"
+                  "a software fault: do the button reboot and the lock-and-wait sleep, then ask a Jaguar dealer for a software\n"
+                  "update. If even the camera picture is black, the screen or its cable is the suspect. Take the report either way.")
     md, _ = report.save(diagnosis, result, args.report_dir, screen_ok)
     print(f"\nReport saved: {md}")
     return 0

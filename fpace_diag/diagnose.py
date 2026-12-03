@@ -125,9 +125,10 @@ def analyse(
         if not r.dtcs:
             findings.append(Finding(
                 "info", f"{r.module.label}: alive, no fault codes",
-                "The controller is running and reports nothing wrong. A blank screen with a healthy controller points "
-                "at a software hang in the display, the screen itself, or its video cable. If sound/radio still work "
-                "while the screen is black, suspect the screen side.",
+                "The controller is running and reports nothing wrong. Check what still works: if the radio plays and "
+                "the reversing camera picture still appears, the screen and its cable are fine and the menu software "
+                "has hung, so a reboot or software update is the fix. If even the camera picture is black, suspect the "
+                "screen, its backlight or its video cable.",
                 [MANUAL_STEPS["button"], "Reboot the controller with this tool's `fix` command."]))
             reboot_helps = True
             continue
